@@ -54,9 +54,6 @@ const LoginPage = ({ redirect = '', user = null })=>{
 			)
 				return;
 		}
-
-		setProcessing(true);
-		setErrors(null);
 		window.location.href = '/auth/google';
 	};
 
