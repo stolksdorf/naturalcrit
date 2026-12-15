@@ -1,24 +1,17 @@
 
 const AccountActions = {
 	async login(user, pass) {
-		try {
-			const res = await fetch('/login', {
-				method  : 'POST',
-				headers : { 'Content-Type': 'application/json' },
-				body    : JSON.stringify({ user, pass })
-			});
+		const res = await fetch('/login', {
+			method  : 'POST',
+			headers : { 'Content-Type': 'application/json' },
+			body    : JSON.stringify({ user, pass })
+		});
 
-			if (!res.ok) {
-				const body = await res.json();
-				throw body;
-			}
+		const body = await res.json();
+		if (!res.ok) throw body;
 
-			const body = await res.json();
-			AccountActions.createSession(body);
-			return body;
-		} catch (err) {
-			throw err;
-		}
+		AccountActions.createSession(body);
+		return body;
 	},
 
 
